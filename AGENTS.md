@@ -1,5 +1,9 @@
 # Personal Finance Manager - AI 开发规则
 
+## 协作入口
+
+开始前按 [角色与执行规则](docs/06-agent-workflow.md) 回读原 Issue 最新派单、授权、分支及固定 SHA，按[交接模板](_handoff/README.md) 认领并确认唯一写者。默认手动触发、BALANCED 预算。权限或写者不明时只读，向 00 报告。完成当前范围后回写证据，等待独立复核。
+
 ## 1. 项目目标
 
 本项目是一个个人资金管理系统。
