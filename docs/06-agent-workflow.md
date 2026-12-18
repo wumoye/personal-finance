@@ -19,6 +19,7 @@
 | 03 UI / Stitch | UI specifications and design review | Issue evidence, UI spec/design links |
 | 04 Development / Codex | Implement scoped task, tests, PR | PR and Issue progress |
 | 05 QA & Release | Independent testing, security audit, regression | QA comment on Issue and/or PR |
+| 06 Engineering Automation | Maintain collaboration rules and explicitly scoped tooling | Governance PR and Issue evidence |
 
 Domain labels describe responsibility; they are not GitHub user assignees. Assign actual GitHub accounts only when authorized and available. No chat is automatically triggered by an Issue update.
 
@@ -29,7 +30,7 @@ Domain labels describe responsibility; they are not GitHub user assignees. Assig
 - Issue body contains stable scope, out-of-scope, dependency and acceptance criteria; comments contain timestamped progress, decisions, test evidence and blockers.
 - Every report cites Issue number, PR URL, exact HEAD SHA, tested environment (without secrets), evidence and PASS/FAIL/BLOCKED. Do not publish passwords, tokens, cookies, secret/service-role keys or private financial data.
 - PR descriptions should contain `Task: DEV-XXX` and `Tracking Issue: #N`. Do not use `Closes #N` for acceptance-gated tasks: merging must not automatically assert QA acceptance.
-- Before acting, the receiving discussion reads the Issue, linked PR and relevant docs from GitHub. After work, it writes its results back to GitHub. The user only needs to open the relevant chat and provide an Issue URL/number.
+- Before acting, the receiving discussion reads the Issue, linked PR and relevant docs from GitHub. After work, it writes its results back to GitHub. The user only needs to open the relevant chat and ask it to retrieve the latest assignment. Supply the Issue number if ambiguous.
 
 ## 4. Status model and governance
 
@@ -58,10 +59,10 @@ State: `status:backlog`, `status:ready`, `status:in-progress`, `status:in-review
 
 Create these labels in the repository before applying them; do not assume they exist. The issue template does not itself provision labels.
 
-## 6. Standard handoff
+For 06 use a role prefix in comments. No new label is required.\n\n## 6. Standard handoff
 
 1. 00 checks the development plan and dependencies, creates Issue with scope, acceptance and status.
-2. When prerequisites pass, 00 marks READY. User opens the relevant specialist chat and provides Issue link/number.
+2. When prerequisites pass, 00 marks READY. The specialist claims the original Issue using the selected trigger (§9).
 3. Specialist reads GitHub Issue/PR/docs; works only within approved scope; posts progress and blockers to Issue.
 4. For code or document changes, create branch and PR, link Issue; CI runs on PR. Record exact HEAD and results.
 5. 05 reads Issue/PR and tests independently; posts PASS/FAIL/BLOCKED with redacted evidence, untested cases and security findings.
@@ -79,3 +80,28 @@ Not enabled in MVP: Issue/PR label-sync Actions, automatic Codex dispatch, auto-
 Pilot with a single DEV-002 Issue linked to existing PR #3. Preserve current state: basic real Supabase authentication reported PASS, but actual expired-access-token refresh and invalid/revoked refresh-token denial remain unverified; 9 npm audit findings (4 excluding dev dependencies) require itemized exploitability assessment and any necessary fixes. PR #3 remains open, DEV-003 remains unauthorized. This workflow PR does not modify that PR.
 
 Do not backfill all DEV tasks. Create DEV-003/004 Issues only after the pilot is accepted and dependency gates are satisfied. Existing DEV-001 history stays in PR #2.
+
+## 9. Execution choices and limits
+
+Record three independent choices on the [original Issue](../_handoff/README.md). They grant no additional permissions. Keep §4 statuses unchanged.
+
+- Environment — WEB (interactive chat), LOCAL (local workspace) or CLOUD (remote worker). Record actual tools and access on each transfer.
+- Trigger — MANUAL by default. The user starts the role to fetch the original assignment without copying its body. With explicit user selection and available tools, SEMI-AUTO delegates once for a bounded task, AUTO coordinates authorized cross-module work within the active session. Prefer SEMI-AUTO with ECO for a complex single task. Never assume another chat starts, a quota is visible, or a posted assignment was claimed. No paid calls or unattended scheduling.
+- Budget — choose one profile below. Trigger and budget may both be named MANUAL. A manual trigger alone keeps the selected repair allowance. A MANUAL budget disables automatic dispatch, next-task execution and repairs.
+
+| Profile | Automatic repairs per problem | Automatic repairs per task |
+| --- | ---: | ---: |
+| FULL | 3 | 6 |
+| BALANCED (default) | 2 | 3 |
+| ECO | 1 | 1 |
+| MANUAL | 0 | 0 |
+
+Count each attempted fix with recheck against both cumulative limits, including failures. Allow at most two supplemental evidence rounds per problem. Apply stricter existing caps first. Carry all counts across roles, sessions, branches, environments and profile changes. Check before each attempt. Under BALANCED, two fixes for A and one for B exhaust the task.
+
+Stop on no new evidence, exhausted limits, expanded risk or insufficient authority. Record the blocker, remaining uncertainty and restart condition for 00. If quota is unknown or low, or a required tool is unavailable, suspend affected automation and fall back to manual coordination. Keep uncertain work read-only. Never skip tests, independent review or approval to fit a budget.
+
+## 10. Ownership and review
+
+Use one writer per task and one bounded slice with explicit goal, allowed paths, exclusions and acceptance criteria. Check existing claims and PRs before claiming. Re-read the claim before writing. If claims conflict, freeze writes for 00. Assignment alone is no evidence of execution.
+
+Each role records its own claim, result and handoff using the [comment fields](../_handoff/README.md). An authorized recorder may relay a read-only role’s actual report with source and attribution. Reviewers may read concurrently. Review the same pinned PR HEAD independently of the author, record the actual tested SHA separately and recheck changed HEADs before relying on earlier results. For ENG-001, 02 checks feasibility, 05 checks permissions and acceptance, and 00 reads both reports and decides. CI success alone cannot authorize merge.
