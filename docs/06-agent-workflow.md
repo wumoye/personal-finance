@@ -59,7 +59,9 @@ State: `status:backlog`, `status:ready`, `status:in-progress`, `status:in-review
 
 Create these labels in the repository before applying them; do not assume they exist. The issue template does not itself provision labels.
 
-For 06 use a role prefix in comments. No new label is required.\n\n## 6. Standard handoff
+For 06 use a role prefix in comments. No new label is required.
+
+## 6. Standard handoff
 
 1. 00 checks the development plan and dependencies, creates Issue with scope, acceptance and status.
 2. When prerequisites pass, 00 marks READY. The specialist claims the original Issue using the selected trigger (§9).
